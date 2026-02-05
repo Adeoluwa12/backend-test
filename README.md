@@ -258,13 +258,13 @@ wallet-interest-service/
 ## Key Implementation Details
 
 ### Task A: Idempotency & Race Conditions
-Idempotency Ke: Every transfer requires a unique `idempotencyKey`. Duplicate requests with the same key return the original result without re-processing.
-Race Condition Handlin:
+Idempotency Key: Every transfer requires a unique `idempotencyKey`. Duplicate requests with the same key return the original result without re-processing.
+Race Condition Handling:
 - Database-level row locks (`LOCK.UPDATE`)
 - Consistent lock ordering (alphabetical by user_id) to prevent deadlocks
 - Transactions with READ_COMMITTED isolation level
 - PENDING state created before balance updates
-Example Flo:
+Example Flow:
 1. Check for existing transaction with same idempotency key
 2. Start database transaction
 3. Lock wallet rows (in consistent order)
@@ -275,8 +275,8 @@ Example Flo:
 8. Commit transaction
 
 ### Task B: Interest Calculation
-Formul: `Daily Interest = Principal × (Annual Rate / 100) / Days in Year`
-Precisio:
+Formula: `Daily Interest = Principal × (Annual Rate / 100) / Days in Year`
+Precision:
 - Uses `decimal.js` for all calculations
 - Configured for 50-digit precision
 - No floating-point errors
@@ -285,7 +285,7 @@ Leap Year Handlin:
 - Regular year: 365 days
 - Leap year: 366 days
 - Automatically detected based on calculation date
-Example Calculatio:
+Example Calculation:
 ```
 Principal: 10,000.00
 Annual Rate: 27.5%
@@ -390,11 +390,11 @@ npm test -- --coverage
 
 ## Architecture Decisions
 
-1.Decimal.js over native number: Ensures financial precision
-2.Sequelize OR: Type-safe database operations with TypeScript support
-3.Database-level lock: More reliable than application-level locks for race conditions
+1.Decimal.js over native numbers: Ensures financial precision
+2.Sequelize ORM: Type-safe database operations with TypeScript support
+3.Database-level locks: More reliable than application-level locks for race conditions
 4.Idempotency key: Industry standard for preventing duplicate operations
-5.Separate test databas: Prevents test data from polluting development data
+5.Separate test database: Prevents test data from polluting development data
 
 
 

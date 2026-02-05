@@ -90,7 +90,13 @@ class TransferService {
           );
         }
 
-        // Create transaction (to handle race condition)
+/**
+ * Create PENDING transaction record first.
+ * If two concurrent requests with the same idempotency key reach this point,
+ * the unique constraint on idempotency_key will cause one to fail with
+ * SequelizeUniqueConstraintError, which we catch below.
+ */
+
         let transaction: Transaction;
 
         try {
@@ -106,6 +112,7 @@ class TransferService {
             { transaction: t }
           );
         } catch (err: any) {
+            // handle unique constraint / concurrency
           if (err.name === 'SequelizeUniqueConstraintError') {
             const existingTx = await Transaction.findOne({
               where: { idempotency_key: idempotencyKey },

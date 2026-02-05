@@ -9,7 +9,9 @@ Decimal.config({ precision: 50, rounding: Decimal.ROUND_HALF_UP });
 const ANNUAL_RATE = new Decimal('27.5'); // 27.5% per annum
 
 class InterestService {
-//   /HELPERS
+/**
+ * Helper Methods
+ */
 
   private isLeapYear(year: number): boolean {
     return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
@@ -29,12 +31,16 @@ class InterestService {
     return new Date(date.toISOString().split('T')[0]);
   }
 
-  // Functions
+ /**
+ * Interest Calculation Methods
+ */
 
   async calculateDailyInterest(
     walletId: string,
     calculationDate: Date = new Date()
   ): Promise<InterestRecord> {
+
+    // implementation
     const wallet = await Wallet.findByPk(walletId);
     if (!wallet) {
       throw new WalletNotFoundError(`Wallet not found: ${walletId}`);
@@ -99,7 +105,9 @@ class InterestService {
     return records;
   }
 
-//   For Retrieval
+/**
+ * Record Retrieval Methods
+ */
 
   async getInterestRecords(
     walletId: string,
@@ -139,7 +147,9 @@ class InterestService {
     return total.toString();
   }
 
-//   Simulation
+/**
+ * Simulation Methods
+ */
 
   async simulateInterest(
     principal: string,
@@ -148,6 +158,7 @@ class InterestService {
   ): Promise<
     { day: number; principal: string; interest: string; total: string }[]
   > {
+    // implementation
     const isLeap = this.isLeapYear(year);
     let currentPrincipal = new Decimal(principal);
     const results = [];
